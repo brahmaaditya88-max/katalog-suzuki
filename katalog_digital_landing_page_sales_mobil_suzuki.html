@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Resmi & Promo Mobil Suzuki 2026 | Sales Executive</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        suzuki: {
+                            navy: '#0B2545',
+                            blue: '#134074',
+                            red: '#E60012',
+                            redDark: '#B8000E',
+                            slate: '#F4F6F9'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animasi pulse halus untuk tombol WhatsApp melayang */
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .wa-pulse {
+            animation: pulse-green 2s infinite;
+        }
+        /* Custom scrollbar untuk tab filter horizontal di HP */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-suzuki-slate text-slate-800 antialiased selection:bg-suzuki-red selection:text-white">
+
+    <!-- Top Info Bar (Pengaturan Sales) -->
+    <div class="bg-suzuki-navy text-white text-xs py-2 px-4 border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span>Layanan Konsultasi & Pemesanan Resmi <strong id="topDealerName">Suzuki Bandung & Jawa Barat</strong></span>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="openSalesSettingsModal()" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white px-2.5 py-1 rounded-full transition font-medium">
+                    <i class="fa-solid fa-user-gear text-amber-300"></i>
+                    <span>Edit Profil & No. WA Sales</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navbar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-suzuki-red flex items-center justify-center shadow-md shadow-red-600/20">
+                    <!-- Suzuki Stylized 'S' SVG -->
+                    <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19.8 6.4L12.7 2L4.2 7.3L11.5 11.9L7.6 14.3L4.2 12.2L2.1 13.5L11.3 19.3L19.8 14L12.5 9.4L16.4 7L19.8 9.1L21.9 7.8L19.8 6.4Z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-lg tracking-tight text-suzuki-navy block leading-none">SUZUKI</span>
+                    <span class="text-[11px] font-semibold text-slate-500 tracking-wider uppercase" id="navBranchSubtitle">Dealer Resmi Mobil</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+                <a href="#katalog" class="hover:text-suzuki-red transition">Katalog Mobil</a>
+                <a href="#keunggulan" class="hover:text-suzuki-red transition">Keunggulan Promo</a>
+                <a href="#test-drive" class="hover:text-suzuki-red transition">Booking Test Drive</a>
+                <button onclick="openCarFormModal()" class="text-suzuki-blue hover:text-suzuki-navy flex items-center gap-1.5 bg-blue-50 px-3 py-1.5 rounded-lg">
+                    <i class="fa-solid fa-plus"></i> Kelola Unit
+                </button>
+            </nav>
+
+            <!-- Direct WA CTA in Header -->
+            <div class="flex items-center gap-2">
+                <button onclick="openCarFormModal()" class="md:hidden p-2.5 text-suzuki-navy bg-slate-100 rounded-xl hover:bg-slate-200" title="Tambah Unit Katalog">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+                <a id="headerWaBtn" href="#" target="_blank" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-md shadow-emerald-600/20 transition transform active:scale-95">
+                    <i class="fa-brands fa-whatsapp text-base sm:text-lg"></i>
+                    <span class="hidden sm:inline">Chat Sales Sekarang</span>
+                    <span class="sm:hidden">Chat WA</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-suzuki-navy via-[#0F315C] to-suzuki-blue text-white">
+        <!-- Decorative Background Pattern -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-suzuki-red blur-3xl"></div>
+            <div class="absolute bottom-0 left-10 w-72 h-72 rounded-full bg-sky-400 blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-amber-300">
+                        <i class="fa-solid fa-fire"></i>
+                        <span>PROMO AKHIR TAHUN & UNIT NIK 2026 READY STOCK!</span>
+                    </div>
+
+                    <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+                        Wujudkan Mobil Suzuki Impian dengan <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-yellow-200">DP Ringan & Cicilan Hemat</span>
+                    </h1>
+
+                    <p class="text-slate-200 text-sm sm:text-base max-w-2xl leading-relaxed">
+                        Dapatkan penawaran harga OTR terbaik, cashback maksimal, bunga 0%, proses kredit dibantu sampai <strong>APPROVE</strong>, serta layanan gratis <strong>Test Drive langsung ke rumah atau kantor Anda</strong>.
+                    </p>
+
+                    <!-- Highlight Badges -->
+                    <div class="grid grid-cols-3 gap-2.5 sm:gap-4 pt-1 max-w-lg">
+                        <div class="bg-white/10 border border-white/15 rounded-xl p-3 text-center">
+                            <div class="text-amber-300 font-display font-extrabold text-lg sm:text-xl">15 Jt-an</div>
+                            <div class="text-[11px] sm:text-xs text-slate-200">Mulai DP Ringan</div>
+                        </div>
+                        <div class="bg-white/10 border border-white/15 rounded-xl p-3 text-center">
+                            <div class="text-emerald-300 font-display font-extrabold text-lg sm:text-xl">0%</div>
+                            <div class="text-[11px] sm:text-xs text-slate-200">Opsi Bunga Ringan</div>
+                        </div>
+                        <div class="bg-white/10 border border-white/15 rounded-xl p-3 text-center">
+                            <div class="text-sky-300 font-display font-extrabold text-lg sm:text-xl">8 Tahun</div>
+                            <div class="text-[11px] sm:text-xs text-slate-200">Garansi Baterai SHVS</div>
+                        </div>
+                    </div>
+
+                    <!-- Primary CTAs -->
+                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <a id="heroWaBtn" href="#" target="_blank" class="inline-flex items-center justify-center gap-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-600/30 transition transform hover:-translate-y-0.5">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Minta Pricelist & Simulasi Kredit WA</span>
+                        </a>
+                        <a href="#katalog" class="inline-flex items-center justify-center gap-2 bg-white text-suzuki-navy hover:bg-slate-100 font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-md transition">
+                            <i class="fa-solid fa-car-side text-suzuki-red"></i>
+                            <span>Lihat Semua Unit</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Sales Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white text-slate-800 rounded-2xl p-6 shadow-2xl border border-slate-100 relative">
+                        <div class="absolute -top-3.5 right-5 bg-suzuki-red text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                            Konsultan Resmi Suzuki
+                        </div>
+                        <div class="flex items-center gap-4 pb-4 border-b border-slate-100">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-suzuki-navy to-suzuki-blue text-white flex items-center justify-center font-display font-extrabold text-2xl shadow-inner shrink-0" id="salesAvatarInitials">
+                                BA
+                            </div>
+                            <div>
+                                <h2 class="font-display font-bold text-lg text-suzuki-navy" id="heroSalesName">Brahma Aditya</h2>
+                                <p class="text-xs font-semibold text-suzuki-red" id="heroSalesTitle">Senior Sales Executive — Suzuki</p>
+                                <p class="text-xs text-slate-500 mt-0.5 flex items-center gap-1">
+                                    <i class="fa-solid fa-location-dot text-slate-400"></i>
+                                    <span id="heroSalesArea">Bandung & Seluruh Jawa Barat</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5 my-4 text-xs sm:text-sm text-slate-600">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-600 mt-0.5"></i>
+                                <span>Terima <strong>Tukar Tambah (Trade-In)</strong> mobil lama segala merek dengan harga tinggi.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-600 mt-0.5"></i>
+                                <span>Data kredit kurang lengkap / rumah kontrak siap dibantu maksimal hingga <strong>Approve</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-600 mt-0.5"></i>
+                                <span>Bonus langsung: <strong>Kaca Film Solar Gard, Karpet, APAR, Talang Air & Free Jasa Servis</strong>.</span>
+                            </li>
+                        </ul>
+
+                        <div class="grid grid-cols-2 gap-2.5 pt-1">
+                            <a id="cardWaBtn" href="#" target="_blank" class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm py-3 px-3 rounded-xl transition">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                            <a href="#test-drive" class="flex items-center justify-center gap-2 bg-suzuki-navy hover:bg-suzuki-blue text-white font-bold text-xs sm:text-sm py-3 px-3 rounded-xl transition">
+                                <i class="fa-solid fa-steering-wheel"></i>
+                                <span>Test Drive</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Katalog Produk Section -->
+    <section id="katalog" class="py-12 md:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-suzuki-red bg-red-50 px-3 py-1 rounded-full">Line-Up Lengkap 2026</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-suzuki-navy mt-2">Katalog Mobil Baru Suzuki</h2>
+                <p class="text-sm text-slate-600 mt-1">Pilih unit untuk melihat spesifikasi lengkap, simulasi cicilan, atau langsung konsultasi promo via WhatsApp.</p>
+            </div>
+
+            <!-- Action Controls: Search & Add Unit -->
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="text" id="searchInput" oninput="filterCatalog()" placeholder="Cari XL7, Fronx, Carry..." class="w-full sm:w-64 pl-9 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-suzuki-blue">
+                </div>
+                <button onclick="openCarFormModal()" class="inline-flex items-center justify-center gap-2 bg-suzuki-navy hover:bg-suzuki-blue text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow-sm">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Tambah / Edit Unit</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6" id="categoryTabs">
+            <button onclick="setCategory('Semua')" data-cat="Semua" class="cat-btn active shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-suzuki-navy text-white shadow-sm transition">
+                Semua Unit (9)
+            </button>
+            <button onclick="setCategory('SUV')" data-cat="SUV" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition">
+                SUV & Crossover
+            </button>
+            <button onclick="setCategory('MPV')" data-cat="MPV" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition">
+                MPV Keluarga
+            </button>
+            <button onclick="setCategory('Compact')" data-cat="Compact" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition">
+                City Car & Hatchback
+            </button>
+            <button onclick="setCategory('EV')" data-cat="EV" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition">
+                Mobil Listrik (EV)
+            </button>
+            <button onclick="setCategory('Niaga')" data-cat="Niaga" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition">
+                Kendaraan Niaga
+            </button>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Kartu produk akan dirender secara dinamis oleh JavaScript -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+            <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl">
+                <i class="fa-solid fa-car-burst"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-800">Unit tidak ditemukan</h3>
+            <p class="text-sm text-slate-500 mt-1">Coba kata kunci pencarian lain atau pilih kategori "Semua Unit".</p>
+            <button onclick="resetFilters()" class="mt-4 bg-suzuki-navy text-white text-sm font-semibold px-4 py-2 rounded-xl">Reset Filter</button>
+        </div>
+    </section>
+
+    <!-- Kenapa Beli Suzuki Section -->
+    <section id="keunggulan" class="py-12 bg-white border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-wider text-suzuki-blue bg-blue-50 px-3 py-1 rounded-full">Jaminan Kepuasan Pelanggan</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-suzuki-navy mt-2">Keuntungan Beli Mobil Suzuki Melalui Kami</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-6 rounded-2xl bg-suzuki-slate border border-slate-200/70">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-suzuki-navy">Teknologi Smart Hybrid (SHVS)</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Lebih irit BBM, akselerasi ringan, bebas ribet cari SPKLU saat mudik, dan garansi baterai Lithium-Ion resmi 8 tahun.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-suzuki-slate border border-slate-200/70">
+                    <div class="w-12 h-12 rounded-xl bg-blue-100 text-suzuki-blue flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-suzuki-navy">Kredit Mudah & Leasing Lengkap</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Bekerja sama dengan Suzuki Finance, BCA Finance, Mandiri Tunas Finance, Adira, & OTO. Hitungan transparan tanpa biaya tersembunyi.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-suzuki-slate border border-slate-200/70">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-wrench"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-suzuki-navy">Gratis Servis & Sparepart s/d 50.000 KM</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Nikmati bebas biaya jasa servis berkala, oli mesin, dan filter oli hingga 50.000 km / 30 bulan di seluruh bengkel resmi Suzuki.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-suzuki-slate border border-slate-200/70">
+                    <div class="w-12 h-12 rounded-xl bg-red-100 text-suzuki-red flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-suzuki-navy">Unit Diantar Towing ke Rumah</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Mobil baru Anda dikirim dalam kondisi kilometer nol dan mulus langsung ke garasi rumah Anda tepat waktu.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Test Drive Form Section (High Converting WA Form) -->
+    <section id="test-drive" class="py-12 md:py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-gradient-to-r from-suzuki-navy to-suzuki-blue rounded-3xl p-6 sm:p-10 text-white shadow-xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 space-y-3">
+                    <span class="inline-block bg-amber-400 text-suzuki-navy text-xs font-extrabold px-3 py-1 rounded-full uppercase">Gratis Tanpa Syarat</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight">Jadwalkan Test Drive di Rumah Anda</h2>
+                    <p class="text-sm text-slate-200 leading-relaxed">
+                        Ingin merasakan langsung kenyamanan suspensi dan fitur canggih mobil Suzuki sebelum memutuskan membeli? Isi form singkat di samping, kami bawakan unitnya ke lokasi Anda!
+                    </p>
+                    <div class="pt-2 flex items-center gap-3 text-xs text-emerald-300 font-semibold">
+                        <i class="fa-solid fa-shield-halved text-lg"></i>
+                        <span>Unit test drive selalu bersih, terawat & didampingi tim profesional.</span>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-white text-slate-800 rounded-2xl p-5 sm:p-6 shadow-lg">
+                    <form onsubmit="submitTestDriveWA(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap *</label>
+                                <input type="text" id="tdName" required placeholder="Contoh: Bpk. Budi Santoso" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-suzuki-blue">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Kecamatan / Kota Domisili *</label>
+                                <input type="text" id="tdCity" required placeholder="Contoh: Antapani, Bandung" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-suzuki-blue">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Unit Mobil Suzuki *</label>
+                                <select id="tdCarSelect" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-suzuki-blue">
+                                    <!-- Diisi otomatis via JS -->
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Rencana Pembelian</label>
+                                <select id="tdPlan" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-suzuki-blue">
+                                    <option value="Kredit DP Ringan">Kredit DP Ringan</option>
+                                    <option value="Kredit Angsuran Ringan">Kredit Angsuran Ringan</option>
+                                    <option value="Pembelian Cash / Tunai">Pembelian Cash / Tunai</option>
+                                    <option value="Tukar Tambah Mobil Lama">Tukar Tambah Mobil Lama</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base py-3.5 px-6 rounded-xl shadow-md shadow-emerald-600/25 transition transform active:scale-98">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Kirim Jadwal & Tanya Promo via WhatsApp</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-suzuki-navy text-slate-300 py-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <div class="font-display font-extrabold text-white text-lg">SUZUKI MOBIL INDONESIA</div>
+                <p class="text-xs text-slate-400 mt-1" id="footerSalesInfo">Dilayani oleh Brahma Aditya — Sales Executive Resmi Suzuki Bandung</p>
+                <p class="text-[11px] text-slate-500 mt-2">*Harga OTR dapat berubah sewaktu-waktu mengikuti kebijakan BBNKB daerah & program promo bulan berjalan.</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="openSalesSettingsModal()" class="text-xs bg-white/10 hover:bg-white/20 text-white px-4 py-2.5 rounded-xl transition">
+                    <i class="fa-solid fa-gear mr-1"></i> Pengaturan Sales
+                </button>
+                <a id="footerWaBtn" href="#" target="_blank" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-base"></i> Hubungi Kami
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a id="floatingWaBtn" href="#" target="_blank" aria-label="Chat WhatsApp Sales Suzuki" class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-3.5 rounded-full shadow-2xl wa-pulse transition transform hover:scale-105">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span class="text-xs sm:text-sm pr-1">Tanya Promo WA</span>
+    </a>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: DETAIL PRODUK & SIMULASI KREDIT INTERAKTIF                   -->
+    <!-- ===================================================================== -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
+        <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 my-auto animate-fadeIn">
+            <!-- Modal Header -->
+            <div class="bg-suzuki-navy text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                    <span id="modalBadge" class="text-[10px] font-bold uppercase tracking-wider bg-suzuki-red px-2.5 py-0.5 rounded-full">SUV Hybrid</span>
+                    <h3 id="modalTitle" class="font-display font-extrabold text-xl mt-1">Suzuki New XL7 Hybrid</h3>
+                </div>
+                <button onclick="closeModal('detailModal')" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 space-y-6 max-h-[82vh] overflow-y-auto">
+                <!-- Visual & Key Highlights -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div id="modalVisualContainer" class="rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 h-48 flex items-center justify-center">
+                        <!-- Rendered via JS -->
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="text-xs text-slate-500 font-medium">Kisaran Harga OTR</div>
+                            <div id="modalPriceRange" class="font-display font-extrabold text-xl text-suzuki-red">Rp 276,4 Jt – Rp 331,8 Jt</div>
+                            <div id="modalDpPromo" class="text-xs font-bold text-emerald-700 bg-emerald-50 inline-block px-2.5 py-1 rounded-lg mt-1">Promo DP Mulai Rp 22 Jutaan</div>
+                        </div>
+                        <p id="modalDesc" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+                        <div id="modalSpecsList" class="flex flex-wrap gap-1.5 pt-1"></div>
+                    </div>
+                </div>
+
+                <!-- Daftar Varian Harga -->
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+                    <h4 class="font-display font-bold text-sm text-suzuki-navy mb-2.5 flex items-center gap-2">
+                        <i class="fa-solid fa-tags text-suzuki-red"></i>
+                        <span>Daftar Varian & Estimasi Harga OTR</span>
+                    </h4>
+                    <div id="modalVariantsContainer" class="divide-y divide-slate-200 text-xs sm:text-sm">
+                        <!-- Varian diisi via JS -->
+                    </div>
+                </div>
+
+                <!-- Kalkulator Simulasi Kredit -->
+                <div class="bg-blue-50/70 rounded-2xl p-5 border border-blue-200">
+                    <h4 class="font-display font-bold text-base text-suzuki-navy mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-calculator text-suzuki-blue"></i>
+                        <span>Simulasi Hitungan Kredit Cepat</span>
+                    </h4>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Harga OTR Unit (Rp)</label>
+                            <input type="number" id="calcOtr" oninput="calculateCredit()" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm font-semibold text-slate-800">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Uang Muka / DP (%)</label>
+                            <select id="calcDpPercent" onchange="calculateCredit()" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm font-semibold text-slate-800">
+                                <option value="15">15% (DP Ringan)</option>
+                                <option value="20" selected>20% (Standar)</option>
+                                <option value="25">25%</option>
+                                <option value="30">30% (Angsuran Hemat)</option>
+                                <option value="40">40%</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">Tenor Cicilan</label>
+                            <select id="calcTenor" onchange="calculateCredit()" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm font-semibold text-slate-800">
+                                <option value="12">1 Tahun (12 Bulan)</option>
+                                <option value="24">2 Tahun (24 Bulan)</option>
+                                <option value="36">3 Tahun (36 Bulan)</option>
+                                <option value="48">4 Tahun (48 Bulan)</option>
+                                <option value="60" selected>5 Tahun (60 Bulan)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-4 border border-blue-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="grid grid-cols-2 gap-6 w-full sm:w-auto">
+                            <div>
+                                <div class="text-[11px] text-slate-500">Estimasi Total DP</div>
+                                <div id="calcResultDp" class="font-display font-extrabold text-base sm:text-lg text-suzuki-navy">Rp 55.280.000</div>
+                            </div>
+                            <div>
+                                <div class="text-[11px] text-slate-500">Angsuran / Bulan</div>
+                                <div id="calcResultInstallment" class="font-display font-extrabold text-base sm:text-lg text-suzuki-red">Rp 5.120.000</div>
+                            </div>
+                        </div>
+
+                        <button onclick="sendSimulationToWA()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow transition shrink-0">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Minta Hitungan Resmi WA</span>
+                        </button>
+                    </div>
+                    <p class="text-[10px] text-slate-500 mt-2">*Simulasi bersifat estimasi awal (belum dipotong cashback/diskon promo bulan ini). Klik tombol WhatsApp untuk rincian TDP bersih dari leasing.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: TAMBAH / EDIT UNIT KATALOG (ADMIN SALES)                     -->
+    <!-- ===================================================================== -->
+    <div id="carFormModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm overflow-y-auto p-4 flex items-center justify-center">
+        <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200 my-auto">
+            <div class="bg-suzuki-navy text-white px-6 py-4 flex items-center justify-between">
+                <h3 id="carFormTitle" class="font-display font-bold text-lg">Tambah / Edit Unit Mobil Suzuki</h3>
+                <button onclick="closeModal('carFormModal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form onsubmit="saveCarUnit(event)" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+                <input type="hidden" id="editCarId">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nama Model Mobil *</label>
+                        <input type="text" id="formCarName" required placeholder="Contoh: Suzuki XL7 Hybrid Alpha" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Kategori *</label>
+                        <select id="formCarCategory" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm">
+                            <option value="SUV">SUV & Crossover</option>
+                            <option value="MPV">MPV Keluarga</option>
+                            <option value="Compact">City Car & Hatchback</option>
+                            <option value="EV">Mobil Listrik (EV)</option>
+                            <option value="Niaga">Kendaraan Niaga</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Label Badge</label>
+                        <input type="text" id="formCarBadge" placeholder="Terlaris / Hybrid" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Harga Mulai (Angka Rp) *</label>
+                        <input type="number" id="formCarBasePrice" required placeholder="276400000" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Teks Harga OTR *</label>
+                        <input type="text" id="formCarPriceText" required placeholder="Rp 276,4 - 331,8 Jt" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Promo DP / Cicilan Ringan *</label>
+                        <input type="text" id="formCarDpPromo" required placeholder="DP Mulai Rp 22 Jt / Cicilan 4 Jt-an" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">URL Gambar Mobil (Opsional)</label>
+                        <input type="url" id="formCarImage" placeholder="https://... (Kosongkan utk ilustrasi otomatis)" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Keunggulan Utama (Pisahkan dengan koma) *</label>
+                    <input type="text" id="formCarHighlights" required placeholder="Smart Hybrid SHVS, 7-Seater, Smart E-Mirror, Ground Clearance 200mm" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Singkat *</label>
+                    <textarea id="formCarDesc" rows="2" required placeholder="Penjelasan singkat keunggulan unit..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm"></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200">
+                    <button type="button" onclick="resetCatalogToDefault()" class="text-xs text-red-600 hover:underline font-semibold">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> Reset ke Data Awal
+                    </button>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="closeModal('carFormModal')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700">Batal</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-suzuki-navy text-white hover:bg-suzuki-blue">Simpan Unit</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: PENGATURAN PROFIL SALES & NOMOR WHATSAPP                     -->
+    <!-- ===================================================================== -->
+    <div id="salesSettingsModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm p-4 flex items-center justify-center">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="bg-suzuki-navy text-white px-6 py-4 flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg flex items-center gap-2">
+                    <i class="fa-solid fa-id-card text-amber-300"></i>
+                    <span>Profil Sales & WhatsApp</span>
+                </h3>
+                <button onclick="closeModal('salesSettingsModal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form onsubmit="saveSalesProfile(event)" class="p-6 space-y-4">
+                <p class="text-xs text-slate-500">Data yang Anda simpan di sini otomatis mengubah semua tombol WhatsApp dan identitas sales di seluruh website.</p>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nama Sales Executive *</label>
+                    <input type="text" id="setSalesName" required class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Jabatan & Cabang Dealer *</label>
+                    <input type="text" id="setSalesDealer" required placeholder="Contoh: Sales Executive — Suzuki Bandung" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Area Pemasaran *</label>
+                    <input type="text" id="setSalesArea" required placeholder="Contoh: Bandung, Cimahi & Jawa Barat" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp Aktif (Awali 62) *</label>
+                    <input type="text" id="setSalesWa" required placeholder="6281234567890" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm font-mono">
+                    <span class="text-[11px] text-slate-400">Gunakan format kode negara tanpa tanda + atau spasi (contoh: 6281234567890).</span>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-200">
+                    <button type="button" onclick="closeModal('salesSettingsModal')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white">Simpan Profil</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification" class="fixed top-20 right-5 z-50 hidden bg-suzuki-navy text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-xl border border-white/15 flex items-center gap-2.5">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+        <span id="toastMessage">Perubahan berhasil disimpan!</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. DEFAULT DATA: PROFIL SALES
+        const DEFAULT_SALES_PROFILE = {
+            name: "Brahma Aditya",
+            dealer: "Senior Sales Executive — Suzuki Bandung",
+            area: "Bandung, Cimahi & Seluruh Jawa Barat",
+            waNumber: "6281234567890"
+        };
+
+        // 2. DEFAULT DATA: KATALOG LENGKAP MOBIL SUZUKI 2026
+        const DEFAULT_SUZUKI_CARS = [
+            {
+                id: "xl7-hybrid",
+                name: "Suzuki New XL7 Hybrid",
+                category: "SUV",
+                badge: "Terlaris • Hybrid",
+                colorHex: "#D97706",
+                bodyStyle: "suv",
+                basePrice: 276400000,
+                priceText: "Rp 276,4 Jt – Rp 331,8 Jt",
+                dpPromo: "DP Mulai Rp 22 Jt • Cicilan 5 Jt-an",
+                imageUrl: "",
+                highlights: ["Smart Hybrid (SHVS)", "7-Seater Lega", "Smart E-Mirror", "Ground Clearance 200mm", "Cruise Control"],
+                desc: "SUV keluarga 7-penumpang paling tangguh dan hemat BBM di kelasnya. Dilengkapi teknologi Smart Hybrid dengan garansi baterai Lithium-Ion 8 tahun serta desain gagah untuk segala medan.",
+                variants: [
+                    { name: "XL7 Zeta MT (Non-Hybrid)", price: "Rp 276.400.000" },
+                    { name: "XL7 Zeta AT (Non-Hybrid)", price: "Rp 287.600.000" },
+                    { name: "XL7 Beta Hybrid MT", price: "Rp 302.100.000" },
+                    { name: "XL7 Beta Hybrid AT", price: "Rp 313.300.000" },
+                    { name: "XL7 Alpha Hybrid AT (Two Tone)", price: "Rp 331.800.000" }
+                ]
+            },
+            {
+                id: "fronx",
+                name: "Suzuki Fronx",
+                category: "SUV",
+                badge: "Model Baru • ADAS",
+                colorHex: "#1D4ED8",
+                bodyStyle: "crossover",
+                basePrice: 266700000,
+                priceText: "Rp 266,7 Jt – Rp 335,5 Jt",
+                dpPromo: "DP Mulai Rp 24 Jt • Bunga Spesial",
+                imageUrl: "",
+                highlights: ["Suzuki Safety Support (ADAS)", "Head-Up Display", "360 View Camera", "Transmisi 6-Speed AT", "Wireless Charger"],
+                desc: "Compact SUV Coupe bergaya futuristik dengan fitur keselamatan aktif terlengkap (ADAS, Adaptive Cruise Control, Lane Keep Assist) dan transmisi otomatis 6-percepatan yang responsif.",
+                variants: [
+                    { name: "Fronx GL MT", price: "Rp 266.700.000" },
+                    { name: "Fronx GL AT", price: "Rp 278.900.000" },
+                    { name: "Fronx GX Hybrid AT", price: "Rp 306.500.000" },
+                    { name: "Fronx SGX Hybrid AT (ADAS)", price: "Rp 335.500.000" }
+                ]
+            },
+            {
+                id: "ertiga-hybrid",
+                name: "Suzuki All New Ertiga Hybrid",
+                category: "MPV",
+                badge: "MPV Keluarga • Hybrid",
+                colorHex: "#0F766E",
+                bodyStyle: "mpv",
+                basePrice: 240000000,
+                priceText: "Rp 240,0 Jt – Rp 306,8 Jt",
+                dpPromo: "DP Mulai Rp 18 Jt • Cicilan 4,5 Jt-an",
+                imageUrl: "",
+                highlights: ["Smart Hybrid (SHVS)", "Kabin Senyap & Empuk", "AC Double Blower", "Cruise Control", "Auto Light Guide Me Home"],
+                desc: "MPV keluarga kebanggaan Indonesia yang terkenal paling nyaman suspensinya dan super irit bahan bakar berkat teknologi Smart Hybrid ramah lingkungan.",
+                variants: [
+                    { name: "All New Ertiga GA MT", price: "Rp 240.000.000" },
+                    { name: "All New Ertiga GL MT", price: "Rp 263.500.000" },
+                    { name: "All New Ertiga GL AT", price: "Rp 274.600.000" },
+                    { name: "Ertiga GX Hybrid AT", price: "Rp 295.400.000" },
+                    { name: "Ertiga Hybrid Cruise AT", price: "Rp 306.800.000" }
+                ]
+            },
+            {
+                id: "new-carry",
+                name: "Suzuki New Carry Pick Up",
+                category: "Niaga",
+                badge: "Rajanya Pick Up #1",
+                colorHex: "#0B2545",
+                bodyStyle: "pickup",
+                basePrice: 175300000,
+                priceText: "Rp 175,3 Jt – Rp 186,2 Jt",
+                dpPromo: "DP Mulai Rp 12 Jt • Angsuran Ringan",
+                imageUrl: "",
+                highlights: ["Bak Terluas di Kelasnya", "Daya Angkut 1 Ton", "Mesin K15B-C Tangguh", "AC & Power Steering", "Immobilizer Anti Maling"],
+                desc: "Mitra usaha nomor 1 pengusaha Indonesia. Memiliki dimensi bak paling luas, sasis super kokoh, radius putar lincah, dan nilai jual kembali paling tinggi.",
+                variants: [
+                    { name: "New Carry Flat Deck STD", price: "Rp 175.300.000" },
+                    { name: "New Carry Flat Deck AC/PS", price: "Rp 183.400.000" },
+                    { name: "New Carry Wide Deck STD", price: "Rp 176.500.000" },
+                    { name: "New Carry Wide Deck AC/PS", price: "Rp 186.200.000" }
+                ]
+            },
+            {
+                id: "grand-vitara",
+                name: "Suzuki Grand Vitara",
+                category: "SUV",
+                badge: "Flagship SUV • Sunroof",
+                colorHex: "#334155",
+                bodyStyle: "suv",
+                basePrice: 419300000,
+                priceText: "Rp 419,3 Jt – Rp 422,3 Jt",
+                dpPromo: "Cashback Spesial • Free Asuransi",
+                imageUrl: "",
+                highlights: ["Panoramic Sunroof", "360 View Camera", "Head-Up Display", "Smart Hybrid SHVS", "6 Airbags & ESP"],
+                desc: "SUV flagship berkelas premium dengan Panoramic Sunroof elektrik, kabin mewah berbalut kulit, serta teknologi Smart Hybrid yang efisien untuk eksekutif modern.",
+                variants: [
+                    { name: "Grand Vitara GX AT (Single Tone)", price: "Rp 419.300.000" },
+                    { name: "Grand Vitara GX AT (Two Tone)", price: "Rp 422.300.000" }
+                ]
+            },
+            {
+                id: "baleno",
+                name: "Suzuki Baleno Hatchback",
+                category: "Compact",
+                badge: "Best Value Hatchback",
+                colorHex: "#E60012",
+                bodyStyle: "hatchback",
+                basePrice: 290100000,
+                priceText: "Rp 290,1 Jt (OTR)",
+                dpPromo: "DP Mulai Rp 25 Jt • Fitur Sultan",
+                imageUrl: "",
+                highlights: ["360 View Camera", "Head-Up Display", "Head Unit 9 Inch", "6 Airbags", "Mesin 1.5L Bertenaga"],
+                desc: "Hatchback paling lengkap fiturnya di kelas harga di bawah 300 juta. Sudah dilengkapi Kamera 360, Head-Up Display, 6 Airbags, dan kabin paling lega di kelasnya.",
+                variants: [
+                    { name: "Suzuki Baleno 1.5L AT (One Price)", price: "Rp 290.100.000" }
+                ]
+            },
+            {
+                id: "spresso",
+                name: "Suzuki S-Presso",
+                category: "Compact",
+                badge: "Super Irit 1:20 km/L",
+                colorHex: "#EA580C",
+                bodyStyle: "citycar",
+                basePrice: 182900000,
+                priceText: "Rp 182,9 Jt – Rp 194,4 Jt",
+                dpPromo: "DP Mulai Rp 15 Jt • Cicilan 3 Jt-an",
+                imageUrl: "",
+                highlights: ["Konsumsi BBM 1:20 km/L", "Ground Clearance 180mm", "ESP & Hill Hold Control", "Auto Gear Shift (AGS)", "Radius Putar 4,5m"],
+                desc: "City car bergaya mini-SUV yang lincah menembus kemacetan kota, ground clearance tinggi anti mentok polisi tidur, serta efisiensi BBM luar biasa.",
+                variants: [
+                    { name: "S-Presso MT", price: "Rp 182.900.000" },
+                    { name: "S-Presso AGS (Automatic)", price: "Rp 194.400.000" }
+                ]
+            },
+            {
+                id: "jimny",
+                name: "Suzuki Jimny (3-Door & 5-Door)",
+                category: "SUV",
+                badge: "Legenda Off-Road 4x4",
+                colorHex: "#4D7C0F",
+                bodyStyle: "offroad",
+                basePrice: 472700000,
+                priceText: "Rp 472,7 Jt – Rp 495,7 Jt",
+                dpPromo: "Unit Kolektor • Ready Stock Terbatas",
+                imageUrl: "",
+                highlights: ["AllGrip Pro 4WD (4H & 4L)", "Ladder Frame Chassis", "Hill Descent Control", "3-Link Rigid Axle", "Nilai Investasi Tinggi"],
+                desc: "Ikon SUV 4x4 sejati yang siap menaklukkan jalur off-road ekstrem maupun tampil prestisius di jalanan perkotaan. Tersedia pilihan 3 pintu maupun 5 pintu.",
+                variants: [
+                    { name: "Jimny 3-Door MT", price: "Rp 472.700.000" },
+                    { name: "Jimny 3-Door AT", price: "Rp 486.300.000" },
+                    { name: "Jimny 5-Door AT (Two Tone)", price: "Rp 495.700.000" }
+                ]
+            },
+            {
+                id: "evitara",
+                name: "Suzuki e-Vitara (BEV)",
+                category: "EV",
+                badge: "100% Full Electric",
+                colorHex: "#0284C7",
+                bodyStyle: "suv",
+                basePrice: 755000000,
+                priceText: "Rp 755,0 Jt – Rp 758,0 Jt",
+                dpPromo: "Free Wall Charger • Bebas Ganjil Genap",
+                imageUrl: "",
+                highlights: ["Baterai LFP 61 kWh", "Jarak Tempuh ±500 km", "Platform Khusus HEARTECT-e", "Suzuki Safety Support", "Torsi Instan & Senyap"],
+                desc: "SUV listrik murni pertama dari Suzuki dengan durabilitas khas Jepang, baterai LFP berkapasitas besar 61 kWh, serta dukungan purna jual jaringan resmi nasional.",
+                variants: [
+                    { name: "Suzuki e-Vitara Single Tone", price: "Rp 755.000.000" },
+                    { name: "Suzuki e-Vitara Two Tone", price: "Rp 758.000.000" }
+                ]
+            }
+        ];
+
+        // STATE APLIKASI
+        let salesProfile = JSON.parse(localStorage.getItem('suzuki_sales_profile')) || DEFAULT_SALES_PROFILE;
+        let carsCatalog = JSON.parse(localStorage.getItem('suzuki_cars_catalog')) || DEFAULT_SUZUKI_CARS;
+        let activeCategory = 'Semua';
+        let activeModalCar = null;
+
+        // HELPER: FORMAT RUPIAH
+        function formatRupiah(angka) {
+            return 'Rp ' + Math.round(angka).toLocaleString('id-ID');
+        }
+
+        // HELPER: GENERATE LINK WHATSAPP
+        function buildWhatsAppUrl(message) {
+            const cleanPhone = (salesProfile.waNumber || "6281234567890").replace(/[^0-9]/g, '');
+            return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+        }
+
+        // HELPER: RENDER CUSTOM SVG CAR ILLUSTRATION (JIKA TIDAK ADA URL FOTO)
+        function generateCarVisualHTML(car) {
+            if (car.imageUrl && car.imageUrl.trim() !== "") {
+                return `<img src="${car.imageUrl}" alt="${car.name}" onerror="this.onerror=null;this.parentElement.innerHTML=generateFallbackSvg('${car.name}', '${car.colorHex || '#0B2545'}')" class="w-full h-full object-cover">`;
+            }
+            return generateFallbackSvg(car.name, car.colorHex || '#0B2545', car.bodyStyle || 'suv');
+        }
+
+        function generateFallbackSvg(carName, accentColor, bodyStyle = 'suv') {
+            const isPickup = bodyStyle === 'pickup';
+            return `
+            <div class="w-full h-full bg-gradient-to-br from-slate-100 via-slate-50 to-slate-200 flex flex-col items-center justify-center p-4 relative overflow-hidden">
+                <div class="absolute -right-8 -bottom-8 w-36 h-36 rounded-full opacity-15" style="background:${accentColor}"></div>
+                <svg class="w-44 h-24 drop-shadow-md" viewBox="0 0 240 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Shadow under car -->
+                    <ellipse cx="120" cy="94" rx="95" ry="7" fill="#CBD5E1"/>
+                    ${isPickup ? `
+                        <!-- Pick Up Body -->
+                        <path d="M25 65 H125 V32 H165 L195 55 H215 V82 H25 V65 Z" fill="${accentColor}"/>
+                        <path d="M132 37 H162 L185 55 H132 V37 Z" fill="#E2E8F0"/>
+                        <rect x="28" y="48" width="95" height="17" fill="#94A3B8" opacity="0.4"/>
+                    ` : `
+                        <!-- SUV / MPV / Hatchback Silhouette -->
+                        <path d="M22 72 C22 60 32 52 50 50 L82 28 H158 L192 50 C210 52 218 60 218 72 V82 H22 V72 Z" fill="${accentColor}"/>
+                        <path d="M86 33 H154 L182 50 H60 L86 33 Z" fill="#E2E8F0"/>
+                        <line x1="122" y1="33" x2="122" y2="50" stroke="${accentColor}" stroke-width="4"/>
+                        <!-- Headlight & Taillight -->
+                        <path d="M204 56 H216 V63 H204 V56 Z" fill="#FEF08A"/>
+                        <path d="M24 56 H32 V64 H24 V56 Z" fill="#EF4444"/>
+                    `}
+                    <!-- Wheels -->
+                    <circle cx="66" cy="82" r="16" fill="#1E293B"/>
+                    <circle cx="66" cy="82" r="8" fill="#CBD5E1"/>
+                    <circle cx="176" cy="82" r="16" fill="#1E293B"/>
+                    <circle cx="176" cy="82" r="8" fill="#CBD5E1"/>
+                </svg>
+                <span class="text-[11px] font-display font-bold tracking-wide text-slate-600 mt-1 uppercase">${carName}</span>
+            </div>`;
+        }
+
+        // 3. UPDATE TAMPILAN PROFIL SALES & SEMUA TAUTAN WA
+        function renderSalesProfile() {
+            document.getElementById('topDealerName').textContent = salesProfile.dealer;
+            document.getElementById('navBranchSubtitle').textContent = salesProfile.area;
+            document.getElementById('heroSalesName').textContent = salesProfile.name;
+            document.getElementById('heroSalesTitle').textContent = salesProfile.dealer;
+            document.getElementById('heroSalesArea').textContent = salesProfile.area;
+            document.getElementById('footerSalesInfo').textContent = `Dilayani oleh ${salesProfile.name} — ${salesProfile.dealer} (${salesProfile.area})`;
+
+            // Inisial Avatar
+            const initials = salesProfile.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+            document.getElementById('salesAvatarInitials').textContent = initials || 'SZ';
+
+            // Update tombol WA umum
+            const defaultMsg = `Halo ${salesProfile.name}, saya melihat katalog mobil Suzuki. Boleh minta info pricelist & promo terbaru bulan ini?`;
+            const waUrl = buildWhatsAppUrl(defaultMsg);
+
+            document.getElementById('headerWaBtn').href = waUrl;
+            document.getElementById('heroWaBtn').href = waUrl;
+            document.getElementById('cardWaBtn').href = waUrl;
+            document.getElementById('footerWaBtn').href = waUrl;
+            document.getElementById('floatingWaBtn').href = waUrl;
+        }
+
+        // 4. RENDER KATALOG PRODUK
+        function renderCatalog() {
+            const grid = document.getElementById('catalogGrid');
+            const emptyState = document.getElementById('emptyState');
+            const searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+
+            const filteredCars = carsCatalog.filter(car => {
+                const matchCategory = activeCategory === 'Semua' || car.category === activeCategory;
+                const matchSearch = car.name.toLowerCase().includes(searchQuery) ||
+                                    car.highlights.some(h => h.toLowerCase().includes(searchQuery)) ||
+                                    car.desc.toLowerCase().includes(searchQuery);
+                return matchCategory && matchSearch;
+            });
+
+            // Update jumlah total pada tab "Semua Unit"
+            const allTab = document.querySelector('[data-cat="Semua"]');
+            if (allTab) allTab.textContent = `Semua Unit (${carsCatalog.length})`;
+
+            // Populate dropdown Test Drive
+            const tdSelect = document.getElementById('tdCarSelect');
+            tdSelect.innerHTML = carsCatalog.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+
+            if (filteredCars.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filteredCars.map(car => {
+                const carWaMsg = `Halo ${salesProfile.name}, saya tertarik dengan *${car.name}* (${car.priceText}). Boleh info promo diskon, hitungan DP ringan, dan ketersediaan unitnya?`;
+                const carWaUrl = buildWhatsAppUrl(carWaMsg);
+
+                return `
+                <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-xl transition duration-300 flex flex-col overflow-hidden group">
+                    <!-- Top Visual Area -->
+                    <div class="relative h-48 overflow-hidden">
+                        ${generateCarVisualHTML(car)}
+                        <span class="absolute top-3 left-3 bg-suzuki-navy/90 backdrop-blur-sm text-white text-[11px] font-bold px-3 py-1 rounded-full shadow">
+                            ${car.badge || car.category}
+                        </span>
+                        <button onclick="openCarFormModal('${car.id}')" title="Edit Unit Ini" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-slate-700 shadow flex items-center justify-center opacity-80 hover:opacity-100 transition">
+                            <i class="fa-solid fa-pen text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Card Content -->
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">${car.category}</div>
+                            <h3 class="font-display font-extrabold text-lg text-suzuki-navy group-hover:text-suzuki-red transition mt-0.5">${car.name}</h3>
+
+                            <!-- Price & Promo Box -->
+                            <div class="mt-2.5 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <div class="text-[11px] text-slate-500">Harga OTR Mulai</div>
+                                <div class="font-display font-extrabold text-base sm:text-lg text-suzuki-red">${car.priceText}</div>
+                                <div class="text-xs font-semibold text-emerald-700 mt-0.5 flex items-center gap-1">
+                                    <i class="fa-solid fa-tag text-[10px]"></i>
+                                    <span>${car.dpPromo}</span>
+                                </div>
+                            </div>
+
+                            <!-- Key Highlights Pills -->
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                ${car.highlights.slice(0, 3).map(h => `
+                                    <span class="text-[11px] bg-blue-50 text-suzuki-blue font-medium px-2.5 py-1 rounded-lg">${h}</span>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Dual CTA Buttons -->
+                        <div class="pt-2 space-y-2 border-t border-slate-100">
+                            <a href="${carWaUrl}" target="_blank" class="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl shadow-sm shadow-emerald-600/20 transition transform active:scale-98">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>Tanya Promo & DP via WA</span>
+                            </a>
+                            <button onclick="openDetailModal('${car.id}')" class="w-full flex items-center justify-center gap-2 bg-slate-100 hover:bg-suzuki-navy hover:text-white text-suzuki-navy font-bold text-xs py-2.5 px-4 rounded-xl transition">
+                                <i class="fa-solid fa-calculator"></i>
+                                <span>Detail & Simulasi Kredit</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        // FILTER & SEARCH HANDLERS
+        function setCategory(cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-btn active shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-suzuki-navy text-white shadow-sm transition';
+                } else {
+                    btn.className = 'cat-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 transition';
+                }
+            });
+            renderCatalog();
+        }
+
+        function filterCatalog() {
+            renderCatalog();
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            setCategory('Semua');
+        }
+
+        // 5. DETAIL MODAL & KALKULATOR SIMULASI KREDIT
+        function openDetailModal(carId) {
+            const car = carsCatalog.find(c => c.id === carId);
+            if (!car) return;
+            activeModalCar = car;
+
+            document.getElementById('modalBadge').textContent = car.badge || car.category;
+            document.getElementById('modalTitle').textContent = car.name;
+            document.getElementById('modalVisualContainer').innerHTML = generateCarVisualHTML(car);
+            document.getElementById('modalPriceRange').textContent = car.priceText;
+            document.getElementById('modalDpPromo').textContent = car.dpPromo;
+            document.getElementById('modalDesc').textContent = car.desc;
+
+            // Render badges fitur
+            document.getElementById('modalSpecsList').innerHTML = car.highlights.map(h =>
+                `<span class="text-xs bg-slate-100 text-slate-700 font-semibold px-2.5 py-1 rounded-lg border border-slate-200"><i class="fa-solid fa-check text-emerald-600 mr-1"></i>${h}</span>`
+            ).join('');
+
+            // Render tabel varian
+            const variants = (car.variants && car.variants.length > 0)
+                ? car.variants
+                : [{ name: `${car.name} Standard`, price: car.priceText }];
+
+            document.getElementById('modalVariantsContainer').innerHTML = variants.map(v => `
+                <div class="py-2 flex items-center justify-between">
+                    <span class="font-medium text-slate-700">${v.name}</span>
+                    <span class="font-bold text-suzuki-navy">${v.price}</span>
+                </div>
+            `).join('');
+
+            // Set nilai awal kalkulator kredit
+            document.getElementById('calcOtr').value = car.basePrice || 250000000;
+            calculateCredit();
+
+            document.getElementById('detailModal').classList.remove('hidden');
+        }
+
+        function calculateCredit() {
+            const otr = parseFloat(document.getElementById('calcOtr').value) || 0;
+            const dpPercent = parseFloat(document.getElementById('calcDpPercent').value) || 20;
+            const tenorMonths = parseInt(document.getElementById('calcTenor').value) || 60;
+
+            const dpAmount = otr * (dpPercent / 100);
+            const principal = otr - dpAmount;
+            // Estimasi bunga flat rata-rata otomotif ~4.5% per tahun + asuransi kombinasi
+            const annualFlatRate = 0.048;
+            const years = tenorMonths / 12;
+            const totalLoan = principal * (1 + (annualFlatRate * years));
+            const monthlyInstallment = totalLoan / tenorMonths;
+
+            document.getElementById('calcResultDp').textContent = formatRupiah(dpAmount);
+            document.getElementById('calcResultInstallment').textContent = formatRupiah(monthlyInstallment) + ' /bln';
+        }
+
+        function sendSimulationToWA() {
+            if (!activeModalCar) return;
+            const otr = formatRupiah(parseFloat(document.getElementById('calcOtr').value) || 0);
+            const dpPercent = document.getElementById('calcDpPercent').value;
+            const tenor = document.getElementById('calcTenor').value;
+            const estDp = document.getElementById('calcResultDp').textContent;
+            const estCicilan = document.getElementById('calcResultInstallment').textContent;
+
+            const msg = `Halo ${salesProfile.name}, saya sudah coba simulasi kredit di katalog untuk unit:\n` +
+                        `• *Mobil:* ${activeModalCar.name}\n` +
+                        `• *Harga OTR:* ${otr}\n` +
+                        `• *Rencana DP:* ${dpPercent}% (±${estDp})\n` +
+                        `• *Tenor:* ${tenor} Bulan (±${estCicilan})\n\n` +
+                        `Boleh minta hitungan rincian TDP bersih setelah dipotong promo diskon bulan ini?`;
+
+            window.open(buildWhatsAppUrl(msg), '_blank');
+        }
+
+        // 6. FORM TEST DRIVE KE WHATSAPP
+        function submitTestDriveWA(event) {
+            event.preventDefault();
+            const name = document.getElementById('tdName').value.trim();
+            const city = document.getElementById('tdCity').value.trim();
+            const car = document.getElementById('tdCarSelect').value;
+            const plan = document.getElementById('tdPlan').value;
+
+            const msg = `Halo ${salesProfile.name}, saya ingin menjadwalkan *Test Drive Gratis di Rumah* & konsultasi promo:\n\n` +
+                        `• *Nama:* ${name}\n` +
+                        `• *Domisili:* ${city}\n` +
+                        `• *Unit Diminati:* ${car}\n` +
+                        `• *Rencana Pembelian:* ${plan}\n\n` +
+                        `Mohon info jadwal yang tersedia ya. Terima kasih!`;
+
+            window.open(buildWhatsAppUrl(msg), '_blank');
+        }
+
+        // 7. CRUD KATALOG UNIT (TAMBAH / EDIT / RESET)
+        function openCarFormModal(carId = null) {
+            const modal = document.getElementById('carFormModal');
+            if (carId) {
+                const car = carsCatalog.find(c => c.id === carId);
+                if (!car) return;
+                document.getElementById('carFormTitle').textContent = `Edit Unit: ${car.name}`;
+                document.getElementById('editCarId').value = car.id;
+                document.getElementById('formCarName').value = car.name;
+                document.getElementById('formCarCategory').value = car.category;
+                document.getElementById('formCarBadge').value = car.badge || '';
+                document.getElementById('formCarBasePrice').value = car.basePrice;
+                document.getElementById('formCarPriceText').value = car.priceText;
+                document.getElementById('formCarDpPromo').value = car.dpPromo;
+                document.getElementById('formCarImage').value = car.imageUrl || '';
+                document.getElementById('formCarHighlights').value = car.highlights.join(', ');
+                document.getElementById('formCarDesc').value = car.desc;
+            } else {
+                document.getElementById('carFormTitle').textContent = 'Tambah Unit Baru ke Katalog';
+                document.getElementById('editCarId').value = '';
+                document.getElementById('formCarName').value = '';
+                document.getElementById('formCarCategory').value = 'SUV';
+                document.getElementById('formCarBadge').value = 'Promo Spesial';
+                document.getElementById('formCarBasePrice').value = '';
+                document.getElementById('formCarPriceText').value = '';
+                document.getElementById('formCarDpPromo').value = '';
+                document.getElementById('formCarImage').value = '';
+                document.getElementById('formCarHighlights').value = '';
+                document.getElementById('formCarDesc').value = '';
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function saveCarUnit(event) {
+            event.preventDefault();
+            const editId = document.getElementById('editCarId').value;
+            const highlightsArray = document.getElementById('formCarHighlights').value
+                .split(',')
+                .map(s => s.trim())
+                .filter(Boolean);
+
+            const carData = {
+                id: editId || 'suzuki-' + Date.now(),
+                name: document.getElementById('formCarName').value.trim(),
+                category: document.getElementById('formCarCategory').value,
+                badge: document.getElementById('formCarBadge').value.trim() || 'Ready Stock',
+                colorHex: '#134074',
+                bodyStyle: document.getElementById('formCarCategory').value === 'Niaga' ? 'pickup' : 'suv',
+                basePrice: parseInt(document.getElementById('formCarBasePrice').value) || 250000000,
+                priceText: document.getElementById('formCarPriceText').value.trim(),
+                dpPromo: document.getElementById('formCarDpPromo').value.trim(),
+                imageUrl: document.getElementById('formCarImage').value.trim(),
+                highlights: highlightsArray.length ? highlightsArray : ['Garansi Resmi Suzuki'],
+                desc: document.getElementById('formCarDesc').value.trim(),
+                variants: []
+            };
+
+            if (editId) {
+                const idx = carsCatalog.findIndex(c => c.id === editId);
+                if (idx !== -1) {
+                    carData.variants = carsCatalog[idx].variants || [];
+                    carData.colorHex = carsCatalog[idx].colorHex || '#134074';
+                    carData.bodyStyle = carsCatalog[idx].bodyStyle || 'suv';
+                    carsCatalog[idx] = carData;
+                }
+                showToast('Data unit mobil berhasil diperbarui!');
+            } else {
+                carsCatalog.unshift(carData);
+                showToast('Unit baru berhasil ditambahkan ke katalog!');
+            }
+
+            localStorage.setItem('suzuki_cars_catalog', JSON.stringify(carsCatalog));
+            closeModal('carFormModal');
+            renderCatalog();
+        }
+
+        function resetCatalogToDefault() {
+            carsCatalog = JSON.parse(JSON.stringify(DEFAULT_SUZUKI_CARS));
+            localStorage.setItem('suzuki_cars_catalog', JSON.stringify(carsCatalog));
+            closeModal('carFormModal');
+            renderCatalog();
+            showToast('Katalog berhasil dikembalikan ke 9 unit standar Suzuki!');
+        }
+
+        // 8. PENGATURAN PROFIL SALES & WHATSAPP
+        function openSalesSettingsModal() {
+            document.getElementById('setSalesName').value = salesProfile.name;
+            document.getElementById('setSalesDealer').value = salesProfile.dealer;
+            document.getElementById('setSalesArea').value = salesProfile.area;
+            document.getElementById('setSalesWa').value = salesProfile.waNumber;
+            document.getElementById('salesSettingsModal').classList.remove('hidden');
+        }
+
+        function saveSalesProfile(event) {
+            event.preventDefault();
+            salesProfile = {
+                name: document.getElementById('setSalesName').value.trim(),
+                dealer: document.getElementById('setSalesDealer').value.trim(),
+                area: document.getElementById('setSalesArea').value.trim(),
+                waNumber: document.getElementById('setSalesWa').value.replace(/[^0-9]/g, '')
+            };
+            localStorage.setItem('suzuki_sales_profile', JSON.stringify(salesProfile));
+            renderSalesProfile();
+            renderCatalog();
+            closeModal('salesSettingsModal');
+            showToast('Profil Sales & Nomor WhatsApp berhasil diperbarui!');
+        }
+
+        // MODAL & TOAST UTILITIES
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3200);
+        }
+
+        // Tutup modal jika klik area backdrop gelap
+        window.addEventListener('click', (e) => {
+            ['detailModal', 'carFormModal', 'salesSettingsModal'].forEach(id => {
+                const el = document.getElementById(id);
+                if (e.target === el) closeModal(id);
+            });
+        });
+
+        // INITIALIZE APP ON LOAD
+        window.addEventListener('DOMContentLoaded', () => {
+            renderSalesProfile();
+            renderCatalog();
+        });
+    </script>
+</body>
+</html>
